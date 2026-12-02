@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="116" viewBox="0 0 116 116">
+  <defs>
+    <path id="letters" d="M58 16.2a41.8 41.8 0 1 1 0 83.6a41.8 41.8 0 1 1 0-83.6Z"/>
+  </defs>
+  <text fill="#3c5783" font-family="Georgia, 'Times New Roman', serif" font-size="9.8" font-weight="600">
+    <textPath href="#letters" startOffset="1%" textLength="257" lengthAdjust="spacing">BEST COSMETICS AWARD WINNER ·</textPath>
+  </text>
+</svg>

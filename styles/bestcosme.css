@@ -6,13 +6,13 @@
 #bestcosme {
   --blue: #4067bf;
   --ink: #293b55;
-  --paper: #fcfaf4;
-  --gold: #b29c6b;
-  --hairline: #dbd8ca;
-  --muted: #60665f;
+  --paper: #fff;
+  --hairline: #cbd5df;
+  --muted: #58616a;
   --gutter: clamp(21px, 6.4%, 32px);
+  padding-top: clamp(17px, 4.8%, 24px);
   color: var(--ink);
-  background: var(--paper) url("../assets/bestcosme/paper-grain.png") repeat;
+  background-color: var(--paper);
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   font-weight: 400;
   line-height: 1.65;
@@ -22,50 +22,123 @@
 }
 
 #bestcosme .bc-award {
-  padding: clamp(28px, 8%, 40px) var(--gutter) 0;
+  position: relative;
+  margin-inline: clamp(10px, 3.55%, 18px);
+  padding: clamp(19px, 5.7%, 28px) clamp(16px, 4.9%, 24px) 19px;
+  background: var(--paper) url("../assets/bestcosme/paper-grain.png") repeat;
   text-align: center;
 }
 
-#bestcosme .bc-crest {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--gold);
-}
-
-#bestcosme .bc-crest::before,
-#bestcosme .bc-crest::after {
+#bestcosme .bc-award::before {
   content: "";
-  flex: 1;
-  height: 1px;
-  background-color: var(--hairline);
+  position: absolute;
+  inset: 0;
+  border: 21px solid transparent;
+  border-image: url("../assets/bestcosme/certificate-frame.svg") 24 / 21px stretch;
+  pointer-events: none;
 }
 
-#bestcosme .bc-crest svg {
-  width: 30px;
-  height: 22px;
+#bestcosme .bc-crest {
+  position: relative;
+  width: clamp(178px, 52vw, 212px);
+  max-width: 90%;
+  margin-inline: auto;
+}
+
+#bestcosme .bc-crown {
+  width: 100%;
+}
+
+#bestcosme .bc-ring,
+#bestcosme .bc-ring-control {
+  position: absolute;
+  top: 0;
+  left: 21%;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+#bestcosme .bc-ring-control {
+  display: none;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+
+#bestcosme .bc-ring-control:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#bestcosme .bc-ring-control::after {
+  content: "Ⅱ";
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: #fff;
+  color: #3c5783;
+  opacity: 0;
+  font: 10px/1 sans-serif;
+}
+
+#bestcosme .bc-ring-control:focus-visible::after,
+#bestcosme .bc-paused .bc-ring-control::after {
+  opacity: 1;
+}
+
+#bestcosme .bc-paused .bc-ring-control::after {
+  content: "▶";
+}
+
+@media (hover: hover) {
+  #bestcosme .bc-ring-control:hover::after {
+    opacity: 1;
+  }
 }
 
 #bestcosme .bc-kicker {
-  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 5px;
   color: var(--blue);
   font-size: .875rem;
   font-weight: 500;
   letter-spacing: .15em;
-  text-indent: .15em;
+}
+
+#bestcosme .bc-kicker::before,
+#bestcosme .bc-kicker::after {
+  content: "";
+  width: 12px;
+  height: 1px;
+  background: #af9a71;
+  transform: rotate(23deg);
+}
+
+#bestcosme .bc-kicker::after {
+  transform: rotate(-23deg);
 }
 
 #bestcosme .bc-title {
   margin: 2px 0 0;
   color: var(--blue);
-  font-size: clamp(1.68rem, 8.15vw, 2.55rem);
-  font-weight: 650;
+  font-size: clamp(1.55rem, 8.1vw, 2.48rem);
+  font-weight: 680;
   letter-spacing: .012em;
   line-height: 1.42;
 }
 
 #bestcosme .bc-record {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 #bestcosme .bc-record-line {
@@ -99,12 +172,25 @@
 }
 
 #bestcosme .bc-product {
-  margin: 22px 0 0;
+  margin: 18px 0 0;
+}
+
+#bestcosme .bc-product-art {
+  position: relative;
+  isolation: isolate;
+}
+
+#bestcosme .bc-product-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../assets/bestcosme/engraving.svg") center / min(100%, 362px) auto no-repeat;
 }
 
 #bestcosme .bc-package {
   display: block;
-  width: clamp(164px, 55%, 224px);
+  width: clamp(154px, 56%, 222px);
   margin: 0 auto;
   filter: drop-shadow(0 5px 5px rgba(65, 52, 36, .09));
 }
@@ -112,11 +198,11 @@
 #bestcosme .bc-product figcaption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 14px;
+  gap: 5px clamp(8px, 3%, 14px);
   align-items: center;
-  margin-top: 19px;
-  padding: 15px 0 16px;
-  border-block: 1px solid var(--hairline);
+  margin-top: 17px;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--hairline);
   text-align: left;
 }
 
@@ -134,7 +220,11 @@
   font-size: clamp(1.25rem, 5.1vw, 1.57rem);
   font-weight: 600;
   line-height: 1.55;
-  letter-spacing: .045em;
+  letter-spacing: .03em;
+}
+
+#bestcosme .bc-product-name span {
+  display: inline-block;
 }
 
 #bestcosme .bc-award-logo {
@@ -155,10 +245,14 @@
 }
 
 #bestcosme .bc-voices {
-  padding: 35px var(--gutter) 38px;
+  padding: 31px var(--gutter) 38px;
 }
 
 #bestcosme .bc-voices-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 17px;
   color: var(--blue);
   font-weight: 600;
   letter-spacing: .04em;
@@ -169,6 +263,7 @@
 }
 
 #bestcosme .bc-voices-kicker {
+  grid-column: 1 / -1;
   margin-bottom: 2px;
   font-size: .9375rem;
   font-weight: 500;
@@ -178,6 +273,12 @@
 #bestcosme .bc-voices-title {
   font-size: clamp(1.7rem, 7vw, 2.1rem);
   line-height: 1.48;
+}
+
+#bestcosme .bc-voices-heading::after {
+  content: "";
+  height: 4px;
+  border-block: 1px solid var(--hairline);
 }
 
 #bestcosme .bc-voice {
@@ -199,15 +300,18 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
-  background: #ece6df;
-  color: #645b56;
+  border: 1px solid #c6d4e0;
+  background: #eaf0f4;
+  box-shadow: inset 0 0 0 3px #fff;
+  color: #536473;
   font-size: .75rem;
   letter-spacing: .035em;
 }
 
 #bestcosme .bc-voice + .bc-voice .bc-portrait {
-  background: #e4eae5;
-  color: #515e59;
+  border-color: #dacbd0;
+  background: #f4ecee;
+  color: #695b63;
 }
 
 #bestcosme .bc-portrait img {
@@ -233,4 +337,59 @@
   font-size: 1rem;
   line-height: 1.9;
   letter-spacing: .025em;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #bestcosme .bc-can-rotate .bc-ring {
+    animation: bc-ring-turn 30s linear infinite;
+  }
+
+  #bestcosme .bc-paused .bc-ring {
+    animation-play-state: paused;
+  }
+
+  #bestcosme .bc-can-rotate .bc-ring-control:not([hidden]) {
+    display: block;
+  }
+
+  #bestcosme .bc-letter {
+    display: inline-block;
+    transform-origin: 50% 80%;
+    --tilt: -9deg;
+  }
+
+  #bestcosme .bc-letter:nth-child(even) {
+    --tilt: 7deg;
+  }
+
+  #bestcosme.bc-reveal-ready .bc-title:not(.bc-in-view) .bc-letter,
+  #bestcosme.bc-reveal-ready .bc-product-art:not(.bc-in-view) .bc-package {
+    opacity: 0;
+  }
+
+  #bestcosme .bc-title.bc-in-view .bc-letter {
+    animation: bc-letter-pop 580ms ease-out both;
+    animation-delay: calc(var(--order) * 63ms);
+  }
+
+  #bestcosme .bc-product-art.bc-in-view .bc-package {
+    animation: bc-package-in 760ms cubic-bezier(.2,.65,.25,1) 90ms both;
+  }
+}
+
+@keyframes bc-ring-turn {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes bc-letter-pop {
+  0% { opacity: 0; transform: translateY(.62em) rotate(var(--tilt)) scale(.9); }
+  45% { opacity: 1; }
+  62% { transform: translateY(-.14em) rotate(0) scale(1.055); }
+  82% { transform: translateY(.035em) scale(.985); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes bc-package-in {
+  from { opacity: 0; transform: translateY(11px) scale(.98); }
+  to { opacity: 1; transform: none; }
 }

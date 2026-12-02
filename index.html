@@ -19,7 +19,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;display=swap">
   <link rel="stylesheet" href="styles/official-base.css">
   <link rel="stylesheet" href="styles/official-lp.css">
-  <link rel="stylesheet" href="styles/bestcosme.css">
+  <link rel="stylesheet" href="styles/bestcosme.css?v=2">
+  <script src="scripts/bestcosme.js" defer></script>
 </head>
 
 <body>
@@ -41,10 +42,10 @@
 
     <section id="bestcosme" aria-labelledby="bestcosme-title">
       <div class="bc-award">
-        <div class="bc-crest" aria-hidden="true">
-          <svg viewBox="0 0 36 25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <path d="m3.5 8.5 7.5 5.8L18 3l7 11.3 7.5-5.8-3.4 11.1H6.9zM8 23h20"/>
-          </svg>
+        <div class="bc-crest">
+          <img class="bc-crown" src="assets/bestcosme/award-crest.svg" width="200" height="116" alt="">
+          <img class="bc-ring" src="assets/bestcosme/award-ring.svg" width="116" height="116" alt="">
+          <button class="bc-ring-control" type="button" aria-label="英字の回転を一時停止" title="英字の回転を一時停止" hidden></button>
         </div>
         <p class="bc-kicker">さっそく</p>
         <h2 class="bc-title" id="bestcosme-title">ベストコスメ受賞！</h2>
@@ -56,11 +57,13 @@
         </aside>
 
         <figure class="bc-product">
-          <img class="bc-package" src="assets/bestcosme/hydrating-mask.webp" width="696" height="694" alt="NICCO 水分チャージマスクの花柄パッケージ">
+          <div class="bc-product-art">
+            <img class="bc-package" src="assets/bestcosme/hydrating-mask.webp" width="696" height="694" alt="NICCO 水分チャージマスクの花柄パッケージ">
+          </div>
           <figcaption>
             <div class="bc-product-label">
               <span class="bc-brand">スキンケアマスク “ニッコ”</span>
-              <strong class="bc-product-name">水分チャージマスク</strong>
+              <strong class="bc-product-name"><span>水分チャージ</span><span>マスク</span></strong>
             </div>
             <img class="bc-award-logo" data-field="award-logo" src="assets/bestcosme/award-logo-placeholder.svg" alt="受賞ロゴ（仮）">
             <div class="bc-award-copy">
