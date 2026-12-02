@@ -1,0 +1,236 @@
+/* NICCO ベスコス訴求 */
+.hc img[width][height] {
+  height: auto;
+}
+
+#bestcosme {
+  --blue: #4067bf;
+  --ink: #293b55;
+  --paper: #fcfaf4;
+  --gold: #b29c6b;
+  --hairline: #dbd8ca;
+  --muted: #60665f;
+  --gutter: clamp(21px, 6.4%, 32px);
+  color: var(--ink);
+  background: var(--paper) url("../assets/bestcosme/paper-grain.png") repeat;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+#bestcosme .bc-award {
+  padding: clamp(28px, 8%, 40px) var(--gutter) 0;
+  text-align: center;
+}
+
+#bestcosme .bc-crest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--gold);
+}
+
+#bestcosme .bc-crest::before,
+#bestcosme .bc-crest::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--hairline);
+}
+
+#bestcosme .bc-crest svg {
+  width: 30px;
+  height: 22px;
+}
+
+#bestcosme .bc-kicker {
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-indent: .15em;
+}
+
+#bestcosme .bc-title {
+  margin: 2px 0 0;
+  color: var(--blue);
+  font-size: clamp(1.68rem, 8.15vw, 2.55rem);
+  font-weight: 650;
+  letter-spacing: .012em;
+  line-height: 1.42;
+}
+
+#bestcosme .bc-record {
+  margin-top: 14px;
+}
+
+#bestcosme .bc-record-line {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .26em;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .035em;
+}
+
+#bestcosme .bc-record-line strong {
+  font-family: "futura-pt", "Avenir Next", sans-serif;
+  font-size: 1.28rem;
+  font-weight: 550;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .01em;
+}
+
+#bestcosme .bc-note {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.65;
+  letter-spacing: .005em;
+}
+
+#bestcosme .bc-record .bc-note {
+  margin-top: 3px;
+}
+
+#bestcosme .bc-product {
+  margin: 22px 0 0;
+}
+
+#bestcosme .bc-package {
+  display: block;
+  width: clamp(164px, 55%, 224px);
+  margin: 0 auto;
+  filter: drop-shadow(0 5px 5px rgba(65, 52, 36, .09));
+}
+
+#bestcosme .bc-product figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 14px;
+  align-items: center;
+  margin-top: 19px;
+  padding: 15px 0 16px;
+  border-block: 1px solid var(--hairline);
+  text-align: left;
+}
+
+#bestcosme .bc-brand {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .055em;
+}
+
+#bestcosme .bc-product-name {
+  display: block;
+  margin-top: 1px;
+  color: var(--blue);
+  font-size: clamp(1.25rem, 5.1vw, 1.57rem);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .045em;
+}
+
+#bestcosme .bc-award-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+#bestcosme .bc-award-copy {
+  grid-column: 1 / -1;
+  min-width: 0;
+  font-size: .8125rem;
+}
+
+#bestcosme .bc-award-copy [data-field="award-credit"] {
+  margin-bottom: .4em;
+  font-weight: 500;
+}
+
+#bestcosme .bc-voices {
+  padding: 35px var(--gutter) 38px;
+}
+
+#bestcosme .bc-voices-heading {
+  color: var(--blue);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+#bestcosme .bc-voices-heading span {
+  display: block;
+}
+
+#bestcosme .bc-voices-kicker {
+  margin-bottom: 2px;
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: .085em;
+}
+
+#bestcosme .bc-voices-title {
+  font-size: clamp(1.7rem, 7vw, 2.1rem);
+  line-height: 1.48;
+}
+
+#bestcosme .bc-voice {
+  padding: 23px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#bestcosme .bc-byline {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#bestcosme .bc-portrait {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #ece6df;
+  color: #645b56;
+  font-size: .75rem;
+  letter-spacing: .035em;
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-portrait {
+  background: #e4eae5;
+  color: #515e59;
+}
+
+#bestcosme .bc-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#bestcosme .bc-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#bestcosme .bc-role {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+#bestcosme .bc-comment {
+  margin: 13px 0 0;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: .025em;
+}

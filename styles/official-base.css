@@ -1,0 +1,1783 @@
+@charset "utf-8";
+
+/* ----------------------------------- Key Color ----------------------------------- */
+
+:root {
+  --key-color-blue: #4067bf;
+}
+
+/* ----------------------------------- Font -----------------------------------
+
+font-family: "futura-pt", sans-serif;
+font-weight: 400, 500;
+
+font-family: "Noto Sans JP", sans-serif;
+font-weight: 100 - 900;
+
+*/
+
+/* -------------------------- common -------------------------- */
+
+*{
+  box-sizing: border-box;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+body{
+  font-family: sans-serif;
+  line-height:1;
+  letter-spacing: 0;
+}
+img{
+  display:block;
+  max-width:100%;
+}
+sup{
+  font-size:10px;
+}
+button{
+  cursor:pointer;
+}
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* -------------------------- fadein, fadeup -------------------------- */
+
+.fadein{
+  opacity:0;
+  transition:opacity 1s;
+}
+.fadein.active{
+  opacity:1;
+}
+
+.fadeup{
+  opacity:0;
+  transform:translateY(50px);
+  transition:opacity 1s, transform 1s;
+}
+.fadeup.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* -------------------------- ふわふわ揺れるアニメ -------------------------- */
+
+.fluffy_anim{
+  animation-name: animFluffy;
+  animation-duration: 2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.fluffy_anim.ver1{
+  animation-duration: 1.2s;
+}
+
+@keyframes animFluffy {
+  0% {
+    transform:translateY(-5%);
+  }
+  100% {
+    transform:translateY(5%);
+  }
+}
+
+/* -------------------------- ストリームアニメ -------------------------- */
+
+@keyframes textStreamAnim {
+  0% {
+    transform:translateX(0);
+  }
+  100% {
+    transform:translateX(-100%);
+  }
+}
+
+/* -------------------------- Loading -------------------------- */
+
+.loading{
+  position:fixed;
+  z-index:10000;
+  top:0;
+  left:0;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+  height:100%;
+  background-color: #FFF;
+}
+.loading_in{
+  display:flex;
+  flex-flow:column nowrap;
+  align-items: center;
+  gap:5px 0;
+}
+.loading_logo{
+  width:56px;
+  animation: loadingLogoAnim 1s ease-in-out infinite alternate;
+}
+@keyframes loadingLogoAnim {
+  0% {
+    transform:translateX(-3%) rotate(-3deg);
+  }
+  100% {
+    transform:translateX(3%) rotate(3deg);
+  }
+}
+.loading_text{
+  font-family: "futura-pt", sans-serif;
+  font-weight:400;
+  font-size:14px;
+  color:#ee783f;
+}
+.loading_text > span{
+  opacity:0;
+}
+.loading_text.active > span{
+  opacity:1;
+}
+.loading_text.active > span:nth-child(1){
+  transition:opacity 0.1s 0;
+}
+.loading_text.active > span:nth-child(2){
+  transition:opacity 0.1s 0.05s;
+}
+.loading_text.active > span:nth-child(3){
+  transition:opacity 0.1s 0.1s;
+}
+.loading_text.active > span:nth-child(4){
+  transition:opacity 0.1s 0.15s;
+}
+.loading_text.active > span:nth-child(5){
+  transition:opacity 0.1s 0.2s;
+}
+.loading_text.active > span:nth-child(6){
+  transition:opacity 0.1s 0.25s;
+}
+.loading_text.active > span:nth-child(7){
+  transition:opacity 0.1s 0.3s;
+}
+.loading_text.active > span:nth-child(8){
+  transition:opacity 0.1s 0.35s;
+}
+.loading_text.active > span:nth-child(9){
+  transition:opacity 0.1s 0.4s;
+}
+.loading_text.active > span:nth-child(10){
+  transition:opacity 0.1s 0.45s;
+}
+
+/* -------------------------- Header -------------------------- */
+
+.header{
+  position:fixed;
+  z-index:100;
+  top:0;
+  left:0;
+  display:none;
+  justify-content: space-between;
+  align-items: center;
+  width:100%;
+  height:50px;
+  /* background-color: rgba(253,228,226,0); */
+  /* backdrop-filter: blur(0); */
+  /* -webkit-backdrop-filter: blur(0); */
+  /* transition:background-color 0.3s; */
+  padding:0 10px 0 20px;
+}
+/*
+.header.active{
+  background-color: rgba(253,228,226,0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+*/
+.header_logo{}
+.header_logo_a{
+  display:block;
+}
+.header_logo_image{
+  display:block;
+  width:200px;
+  fill:#FFF;
+}
+.header.active .header_logo_image{
+  fill:var(--key-color-blue);
+}
+.header_right{
+  display:flex;
+  align-items: center;
+  gap:0 0;
+}
+.header_instagram{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:36px;
+  height:36px;
+}
+.header_instagram_icon{
+  width:24px;
+  stroke:#FFF;
+}
+.header.active .header_instagram_icon{
+  stroke:var(--key-color-blue);
+}
+.header_menu_btn{
+  position:relative;
+  width:36px;
+  height:36px;
+  -webkit-appearance: none;
+  appearance: none;
+  border:none;
+  border-radius:0;
+  background: none;
+}
+.header_menu_btn:before,
+.header_menu_btn:after{
+  content:"";
+  position:absolute;
+  left:20%;
+  width:60%;
+  height:2px;
+  /* background-color: #FFF; */
+  background-color: #FFF;
+}
+.header.active .header_menu_btn:before,
+.header.active .header_menu_btn:after{
+  background-color: var(--key-color-blue);
+}
+.header_menu_btn:before{
+  top:35%;
+}
+.header_menu_btn:after{
+  bottom:35%;
+}
+
+@media (max-width : 768px) {
+  .header{
+    display:flex;
+  }
+}
+
+/* -------------------------- Nav -------------------------- */
+
+.nav{
+  position:fixed;
+  z-index:200;
+  top:0;
+  right:0;
+  width:100%;
+  height:100%;
+  background-color: rgba(0,0,0,0);
+  overflow:hidden;
+  pointer-events: none;
+  transition:background-color 0.3s;
+}
+.nav.active{
+  background-color: rgba(0,0,0,0.3);
+  pointer-events: auto;
+}
+.nav_close{
+  position:absolute;
+  top:0;
+  right:0;
+  width:50px;
+  height:50px;
+  -webkit-appearance: none;
+  appearance: none;
+  border:none;
+  border-radius:0;
+  background: none;
+}
+.nav_close > svg{
+  width:28px;
+}
+.nav_in{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+  height:100%;
+  background-color: #FFF;
+  margin-left:auto;
+  transform:translateX(100%);
+  transition:transform 0.3s;
+}
+.nav.active .nav_in{
+  transform:translateX(0);
+}
+
+.nav_menu_content{}
+.nav_menu_top{
+  display:flex;
+  flex-flow:column nowrap;
+  align-items: center;
+  gap:20px 0;
+  margin:0 0 46px;
+}
+.nav_menu_top_item{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:20px;
+  line-height:1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+}
+.nav_menu_instagram{
+  display:block;
+  width:40px;
+  margin:0 auto 50px;
+}
+.nav_menu_instagram_icon{
+  width:100%;
+}
+.nav_menu_amazon{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  gap:0 10px;
+  width:200px;
+  height:60px;
+  border:1px solid var(--key-color-blue);
+  border-radius:100vh;
+  text-decoration: none;
+  margin:0 auto 50px;
+}
+.nav_menu_amazon_icon{
+  width:25px;
+}
+.nav_menu_amazon_text{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:20px;
+  line-height:1;
+  letter-spacing: 0.01em;
+  color:var(--key-color-blue);
+}
+.nav_menu_bottom{
+  display:flex;
+  flex-flow:column nowrap;
+  align-items: center;
+  gap:20px 0;
+}
+.nav_menu_bottom_item{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:16px;
+  line-height:1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+}
+
+/* -------------------------- PC BG -------------------------- */
+
+.pc_bg{
+  position:relative;
+  width:100%;
+  height:100svh;
+  background: url("https://nicco-hbw.com/img/pc_side_bg.png") no-repeat center center / cover #FFF;
+}
+.pc_bg_logo{
+  position:absolute;
+  top:30px;
+  left:105px;
+  display:block;
+  width:241px;
+  transition:opacity 0.3s;
+}
+.pc_bg_logo:hover{
+  opacity:0.7;
+}
+.pc_bg_logo_image{
+  width:100%;
+}
+.pc_bg_company{
+  position:absolute;
+  top:30px;
+  right:105px;
+  display:block;
+  width:70px;
+}
+.pc_bg_company_image{
+  width:100%;
+}
+.pc_bg_logo_icon{
+  position:absolute;
+  bottom:30px;
+  left:121px;
+  display:block;
+  width:107px;
+}
+.pc_bg_debut{
+  display:none;
+  position:absolute;
+  z-index:2;
+  top:50%;
+  /* right:14.72%; */
+  left:70.69%;
+  transform:translateY(-50%);
+}
+.pc_bg_debut_date{
+  width:205px;
+}
+.pc_bg_debut_insta{
+  position:absolute;
+  top:38px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.pc_bg_debut_insta_image{
+  width:30px;
+}
+.pc_bg_stream_text{
+  position:absolute;
+  top:50%;
+  display:flex;
+  width:100%;
+  transform:translateY(-50%);
+  white-space: nowrap;
+  overflow:hidden;
+}
+.pc_bg_stream_text_item{
+  flex:0 0 1809px;
+  width:1809px;
+  max-width:none !important;
+  animation: textStreamAnim 30s linear infinite;
+  padding-right:50px;
+}
+
+.pc_bg_content{
+  position:absolute;
+  top:50%;
+  left:70%;
+  display:flex;
+  flex-flow:column nowrap;
+  justify-content: space-between;
+  height:70%;
+  max-height:640px;
+  width:272px;
+  transform:translateY(-50%);
+}
+.pc_bg_menu_top{
+  display:flex;
+  flex-flow:column nowrap;
+  gap:20px 0;
+}
+.pc_bg_menu_top_item{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:16px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+  transition:opacity 0.3s;
+}
+.pc_bg_menu_top_item:hover{
+  text-decoration: underline;
+}
+.pc_bg_menu_top_item.icon{
+  text-decoration: none !important;
+}
+.pc_bg_menu_top_item.icon:hover{
+  opacity:0.7;
+}
+.pc_bg_menu_top_item_icon{
+  width:24px;
+}
+.pc_bg_menu_bottom{
+  display:flex;
+  flex-flow:column nowrap;
+  gap:20px 0;
+}
+.pc_bg_menu_bottom_item_amazon{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  gap:0 5px;
+  transform:translateX(-10px);
+  width:132px;
+  height:49px;
+  border:1px solid var(--key-color-blue);
+  border-radius:100vh;
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:18px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+  margin:0 0 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+.pc_bg_menu_bottom_item_amazon:hover{
+  background-color:var(--key-color-blue);
+  color:#FFF;
+}
+.pc_bg_menu_bottom_item_amazon_icon{
+  width:20px;
+  transition: filter 0.3s;
+}
+.pc_bg_menu_bottom_item_amazon:hover .pc_bg_menu_bottom_item_amazon_icon{
+  filter: brightness(5) invert(0);
+}
+.pc_bg_menu_bottom_item{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+}
+.pc_bg_menu_bottom_item:hover{
+  text-decoration: underline;
+}
+.pc_bg_copyright{
+  position:absolute;
+  bottom:0;
+  right:0;
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:12px;
+  letter-spacing: 0.06em;
+  color:var(--key-color-blue);
+  writing-mode: vertical-rl;
+}
+
+@media (max-width : 768px) {
+  .pc_bg{
+    display:none;
+  }
+}
+
+/* -------------------------- main -------------------------- */
+
+.main{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:375px;
+  max-height:750px;
+  height:calc( 100svh - 50px );
+  border-radius:20px;
+  overflow:hidden;
+}
+.main::-webkit-scrollbar {
+  width: 1px;
+}
+/* スクロールバーのトラック（背景）を透明に */
+.main::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* スクロールバーのサム（つまみ） */
+.main::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3); /* 半透明の黒 */
+  border-radius: 4px;
+}
+
+@media (max-width : 768px) {
+  .main{
+    top:0;
+    left:0;
+    transform:none;
+    width:100%;
+    height:100svh;
+    max-height:none;
+    border-radius:0;
+  }
+}
+
+/* -------------------------- scroller, spacer -------------------------- */
+
+.scroller{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  overflow:hidden auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+.fv_spacer{
+  height:100%;
+}
+.msg_spacer{
+  height:100%;
+}
+.debut_spacer{
+  height:100%;
+}
+
+/* -------------------------- FV -------------------------- */
+
+.fv_wrap{
+  position:absolute;
+  z-index:10;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+}
+.fv{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+  height:100%;
+  background: url("https://nicco-hbw.com/img/fv_bg.jpg") no-repeat center bottom / cover transparent;
+}
+.fv_content{
+  margin:0 0 50px;
+}
+.fv_catch{
+  width:168px;
+  margin:0 auto 16px;
+}
+.fv_logo_icon{
+  width:66px;
+  margin:0 auto;
+}
+
+/* -------------------------- Debut -------------------------- */
+
+.debut_and_msg{
+  background: url("https://nicco-hbw.com/img/debut_bg.png") no-repeat center top / 100% auto #FFF;
+}
+
+/* -------------------------- Debut -------------------------- */
+
+.debut{
+  position:relative;
+  width:100%;
+  aspect-ratio: 1/1.9786;
+}
+.debut_content{
+  position:absolute;
+  bottom:25%;
+  left:50%;
+  transform:translateX(-50%);
+  width:274px;
+}
+.debut_text_01{
+  width:121px;
+  margin:0 auto 23px;
+}
+.debut_logo{
+  width:274px;
+  margin:0 auto 13px;
+}
+.debut_text_02{
+  width:153px;
+  margin:0 auto 28px;
+}
+.debut_date{
+  width:188px;
+  margin:0 auto;
+}
+
+/* -------------------------- Message -------------------------- */
+
+.msg{
+  width:100%;
+  background: url("https://nicco-hbw.com/img/msg_bg_model.png") no-repeat center bottom / 100% auto transparent;
+  padding:0 0 120%;
+}
+.msg_text{
+  width:75.73%;
+  margin:0 auto;
+}
+
+/* -------------------------- about -------------------------- */
+
+.about{
+  position:relative;
+  height:100%;
+}
+.about_top{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:50%;
+  background: url("https://nicco-hbw.com/img/about_photo_top.jpg") no-repeat center center / cover transparent;
+}
+.about_bottom{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:50%;
+  background: url("https://nicco-hbw.com/img/about_photo_bottom.jpg") no-repeat center center / cover transparent;
+}
+.about_text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-family: "futura-pt", sans-serif;
+  font-weight: 500;
+  font-size:35px;
+  letter-spacing: 0.06em;
+  color:rgba(255,255,255,0.7);
+  white-space:nowrap;
+}
+
+/* -------------------------- Develop -------------------------- */
+
+.dev{
+  position:relative;
+  z-index:2;
+  margin-top:-17%;
+}
+.dev_head{
+  position:relative;
+  background: url("https://nicco-hbw.com/img/dev_head_bg.png") no-repeat center top / 100% auto transparent;
+  padding:0 0 30%;
+}
+.dev_head_icon{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:92px;
+  transform:translate(-50%,-26%);
+}
+.dev_body{
+  background-color: #ffd0c1;
+}
+.dev_body_title_before{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:20px;
+  text-align:center;
+  color:var(--key-color-blue);
+  margin:0 0 18px;
+}
+.dev_body_title_wrap{
+  display:flex;
+  justify-content: center;
+  margin:0 0 30px;
+}
+.dev_body_title{
+  background-color: #FFF;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:35px;
+  line-height:1.1;
+  color:var(--key-color-blue);
+  padding:1px;
+}
+.dev_mask_wrap{
+  background: url("https://nicco-hbw.com/img/dev_mask_bg.png") no-repeat right top 50% / 244px auto transparent;
+}
+.dev_mask_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:13px;
+  line-height:27px;
+  letter-spacing: 0.1em;
+  color:var(--key-color-blue);
+  padding:0 0 0 7%;
+  margin:0 0 5%;
+}
+.dev_mask_desc > span{
+  font-size:15px;
+  color:#FFF;
+  background-color:#ff9077;
+}
+.dev_mask_elm_01,
+.dev_mask_elm_02,
+.dev_mask_elm_03{
+  opacity:0;
+}
+.dev_mask_wrap.active .dev_mask_elm_01,
+.dev_mask_wrap.active .dev_mask_elm_02,
+.dev_mask_wrap.active .dev_mask_elm_03{
+  opacity:1;
+}
+.dev_mask_elm_01{
+  width:45.86%;
+  margin:0 auto 0 5%;
+  transition:opacity 0.5s;
+}
+.dev_mask_elm_02{
+  width:43.2%;
+  margin:-7% auto 0 12%;
+  transition:opacity 0.5s 0.2s;
+}
+.dev_mask_elm_03{
+  width:50.13%;
+  margin:-21% auto 0 47%;
+  transition:opacity 0.5s 0.4s;
+}
+.dev_smooth{
+  position:relative;
+  margin-top:-2%;
+}
+.dev_smooth_image{
+  width:85.06%;
+}
+.dev_smooth_desc{
+  position:absolute;
+  right:0;
+  bottom:3%;
+  width:56.8%;
+  background-color: #FFF;
+  border-radius:15px 0 0 15px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:13px;
+  line-height:27px;
+  letter-spacing: 0.06em;
+  text-align:justify;
+  text-decoration: underline dashed #fd5e3b;
+  text-underline-offset: 5px;
+  color:var(--key-color-blue);
+  padding:30px 35px 30px 25px;
+}
+.dev_smooth_desc > span{
+  color:#fd5e3b;
+}
+.dev_foot{
+  width:100%;
+}
+
+/* -------------------------- Package -------------------------- */
+
+.pack{
+  position:relative;
+  z-index:3;
+  margin-top:-32%;
+}
+.pack_head{
+  background: url("https://nicco-hbw.com/img/pack_head_bg.png") no-repeat center top / 100% auto transparent;
+  padding:16% 0 5%;
+}
+.pack_title_before{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:20px;
+  line-height:1;
+  letter-spacing: 0.1em;
+  text-align:center;
+  color:var(--key-color-blue);
+  margin:0 0 18px;
+}
+.pack_title_wrap{
+  display:flex;
+  justify-content: center;
+}
+.pack_title{
+  background-color:#FFF;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:36px;
+  line-height:1.1;
+  letter-spacing: 0.1em;
+  color:var(--key-color-blue);
+}
+.pack_body{
+  background-color: #f7f6ea;
+}
+.pack_slide{
+  width:320px;
+  transform:translateX(-10px);
+  margin:0 auto 23px;
+}
+.pack_slide_item{
+  position:relative;
+  padding:20px 0 0 20px;
+}
+.pack_slide_item_badge{
+  position:absolute;
+  top:0;
+  left:0;
+  width:119px;
+}
+.pack_slide .slick-dots{
+  display:flex;
+  justify-content: center;
+  gap:0 12px;
+  font-size:0;
+  padding-left:10px;
+  margin-top:9px;
+}
+.pack_slide .slick-dots > li > button{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  border:1px solid var(--key-color-blue);
+  background-color: #FFF;
+  font-size:0;
+}
+.pack_slide .slick-dots > li.slick-active > button{
+  background-color: var(--key-color-blue);
+}
+.pack_slide_item_photo{}
+.pack_desc{
+  width:310px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:13px;
+  line-height:25px;
+  letter-spacing: 0.08em;
+  text-align:justify;
+  color:var(--key-color-blue);
+  padding:0 0 20px;
+  margin:0 auto;
+}
+.pack_desc > span{
+  background-color: #FFF;
+}
+.pack_slim{
+  position:relative;
+}
+.pack_slim_bg{
+  width:100%;
+}
+.pack_slim_desc{
+  position:absolute;
+  top:46%;
+  left:0;
+  transform:translateY(-50%);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:13px;
+  line-height:32px;
+  letter-spacing: 0.08em;
+  text-align:justify;
+  text-decoration: underline dashed #FFF;
+  text-underline-offset: 5px;
+  color:#FFF;
+  padding-left:calc( (100% - 310px) /2 );
+}
+.pack_slim_package{
+  position:absolute;
+  top:-15%;
+  right:0;
+  width:38.4%;
+}
+
+/* -------------------------- LINE UP -------------------------- */
+
+.lineup{
+  background-color: #FFF;
+  padding:40px 0 60px;
+}
+.lineup_title{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 500;
+  font-size:35px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color:var(--key-color-blue);
+  margin:0 0 37px;
+}
+.lineup_btns{
+  display:flex;
+  justify-content: center;
+  gap:0 7px;
+  margin:0 0 20px;
+}
+.lineup_btn_item{
+  width:99px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border:none;
+  border-radius:46%;
+}
+.lineup_btn_item.active{
+  outline:2px solid var(--key-color-blue);
+  outline-offset: -1px;
+}
+.lineup_btn_item_image{
+  width:100%;
+}
+.lineup_main_list_wrap{
+  position:relative;
+}
+.lineup_main_list_btn_prev,
+.lineup_main_list_btn_next{
+  position:absolute;
+  z-index:3;
+  top:180px;
+  width:26px;
+  height:55px;
+  -webkit-appearance: none;
+  appearance: none;
+  background:none;
+  border:none;
+  border-radius:0;
+}
+.lineup_main_list_btn_prev{
+  left:50%;
+  transform:translateX(-160px);
+}
+.lineup_main_list_btn_next{
+  right:50%;
+  transform:translateX(160px);
+}
+.lineup_main_list_btn_icon{
+  width:100%;
+}
+.lineup_main_list{
+  position:relative;
+}
+.lineup_main_item{
+  position:relative;
+  opacity:0;
+  transition:opacity 0.5s;
+  overflow:hidden;
+  padding:8% 0 0;
+}
+.lineup_main_item.active{
+  opacity:1;
+}
+.lineup_main_item.item2,
+.lineup_main_item.item3{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+}
+.lineup_main_item_flowers{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:130%;
+  max-width:none !important;
+  opacity:0;
+  transform:translateX(-50%) scale(0.8);
+  transform-origin: top center;
+  transition:transform 1s, opacity 1s;
+}
+.lineup_main_item_flowers.active{
+  opacity:1;
+  transform:translateX(-50%) scale(1.1);
+}
+.lineup_main_item_pkg{
+  position:relative;
+  z-index:2;
+  width:295px;
+  margin:0 auto 35px;
+}
+.lineup_main_detail{
+  position:relative;
+  z-index:2;
+  width:338px;
+  background-color: #fefef7;
+  border:2px solid #fbc6d8;
+  border-radius:25px;
+  padding:36px 20px 27px;
+  margin:0 auto;
+}
+.lineup_main_item.item2 .lineup_main_detail{
+  border:2px solid #74ba5a;
+}
+.lineup_main_item.item3 .lineup_main_detail{
+  border:2px solid #925291;
+}
+.lineup_main_detail_title{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:24px;
+  line-height:1.5;
+  letter-spacing: 0.02em;
+  text-align:center;
+  color:#f27597;
+  margin:0 0 30px;
+}
+.lineup_main_item.item2 .lineup_main_detail_title{
+  color:#74ba5a;
+}
+.lineup_main_item.item3 .lineup_main_detail_title{
+  color:#925291;
+}
+.lineup_main_detail_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:13px;
+  line-height:28px;
+  letter-spacing: 0.02em;
+  text-align:justify;
+  color:#333;
+  padding:0 5px;
+  margin:0 0 15px;
+}
+.lineup_main_detail_ingre_01{
+  width:100%;
+  margin:0 0 10px;
+}
+.lineup_main_detail_ingre_02{
+  width:100%;
+  margin:0 0 20px;
+}
+.lineup_main_detail_note{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:10px;
+  line-height:16px;
+  letter-spacing: 0.02em;
+  text-align:justify;
+  color:#f27597;
+}
+.lineup_main_item.item2 .lineup_main_detail_note{
+  color:#74ba5a;
+}
+.lineup_main_item.item3 .lineup_main_detail_note{
+  color:#925291;
+}
+
+/* -------------------------- Research -------------------------- */
+
+.research{
+  position:relative;
+  background-color: #FFF;
+}
+.research:before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:calc(100% - 20px);
+  height:100%;
+  background-color: rgba(63,186,189,0.1);
+}
+.research_head_stream{
+  position:absolute;
+  top:0;
+  left:0;
+  display:flex;
+  width:100%;
+  background-color: #FFF;
+  white-space: nowrap;
+  overflow:hidden;
+}
+.research_head_stream_item{
+  flex:0 0 911px;
+  width:911px;
+  max-width:none !important;
+  animation: textStreamAnim 30s linear infinite;
+  padding-right:50px;
+}
+.research_in{
+  position:relative;
+  z-index:2;
+  width:261px;
+  padding:0 0 50px;
+  margin:0 auto;
+}
+.research_key_visual{
+  width:100%;
+  margin:0 0 27px;
+}
+.research_sec_title{
+  position:relative;
+  border-top:2px solid var(--key-color-blue);
+  border-bottom:2px solid var(--key-color-blue);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:15px;
+  line-height:25px;
+  letter-spacing: 0.06em;
+  text-align:center;
+  color:var(--key-color-blue);
+  padding:15px 0;
+}
+.research_sec_title:before,
+.research_sec_title:after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  border-top:1px solid var(--key-color-blue);
+}
+.research_sec_title:before{
+  top:2px;
+}
+.research_sec_title:after{
+  bottom:2px;
+}
+.research_sec_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:12px;
+  line-height:2;
+  letter-spacing: 0.02em;
+  color:var(--key-color-blue);
+  margin:10px 0 0;
+}
+.research_sec_hidden{
+  padding:37px 0 0;
+}
+.research_sec_more{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  gap:0 6px;
+  width:80px;
+  -webkit-appearance: none;
+  appearance: none;
+  background:none;
+  border:none;
+  border-radius:0;
+  margin:12px auto 0;
+}
+.research_sec_more_text{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:11px;
+  line-height:1;
+  letter-spacing: 0.05em;
+  color:#f899b3;
+}
+.research_sec_more_icon{
+  width:9px;
+}
+
+/* -------------------------- Director -------------------------- */
+
+.director{
+  background-color: #FFF;
+  padding:75px 0 88px;
+}
+.director_in{
+  width:300px;
+  margin:0 auto;
+}
+.director_photo{
+  width:100%;
+  margin:0 0 8px;
+}
+.director_name{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:13px;
+  line-height:1;
+  text-align: right;
+  letter-spacing: 0.08em;
+  color:var(--key-color-blue);
+  margin:0 0 29px;
+}
+.director_title_label{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:12px;
+  line-height:1;
+  letter-spacing: 0.12em;
+  color:var(--key-color-blue);
+  margin:0 0 22px;
+}
+.director_title{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:20px;
+  line-height:35px;
+  letter-spacing: 0.05em;
+  color:var(--key-color-blue);
+  margin:0 0 30px;
+}
+.director_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:13px;
+  line-height:28px;
+  letter-spacing: 0.02em;
+  color:var(--key-color-blue);
+}
+
+/* -------------------------- FAQ -------------------------- */
+
+.faq{
+  background-color: #fcedf4;
+  padding:58px 35px 50px;
+}
+.faq_title{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:36px;
+  line-height:1;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color:var(--key-color-blue);
+  margin:0 0 23px;
+}
+.faq_list{
+  display:flex;
+  flex-flow:column nowrap;
+  gap:5px 0 0;
+}
+.faq_item{
+  border-bottom:1px solid var(--key-color-blue);
+}
+.faq_item_title{
+  display:flex;
+  align-items: center;
+  background: url("https://nicco-hbw.com/img/faq_icon_plus.svg") no-repeat right center / 12px auto transparent;
+  text-decoration: none;
+  color:var(--key-color-blue);
+  padding:12px 20px 12px 0;
+}
+.faq_item_title.active{
+  background: url("https://nicco-hbw.com/img/faq_icon_minus.svg") no-repeat right center / 12px auto transparent;
+}
+.faq_item_title_q{
+  width:36px;
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:26px;
+  line-height:1;
+  letter-spacing: 0;
+}
+.faq_item_title_main{
+  flex:1;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:13px;
+  line-height:1.2;
+  letter-spacing: 0.05em;
+}
+.faq_item_a{
+  display:none;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:12px;
+  line-height:20px;
+  letter-spacing: 0.03em;
+  color:var(--key-color-blue);
+  padding:0 0 15px 36px;
+}
+
+/* -------------------------- Buy -------------------------- */
+
+.buy{
+  background-color: #FFF;
+  padding:50px 0 55px;
+}
+.buy_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:400;
+  font-size:15px;
+  line-height:1;
+  letter-spacing: 0.05em;
+  text-align:center;
+  color:var(--key-color-blue);
+  margin:0 0 31px;
+}
+.buy_btn{
+  position:relative;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:264px;
+  height:60px;
+  border:1px solid var(--key-color-blue);
+  border-radius:100vh;
+  text-decoration: none;
+  color:var(--key-color-blue);
+  margin:0 auto;
+  transition: background-color 0.3s, color 0.3s;
+}
+.buy_btn:hover{
+  background-color:var(--key-color-blue);
+  color:#FFF;
+}
+.buy_btn_text{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:20px;
+  line-height:1;
+  letter-spacing: 0.01em;
+}
+.buy_btn_icon{
+  position:absolute;
+  top:50%;
+  right:42px;
+  transform:translateY(-50%);
+  width:15px;
+  transition: filter 0.3s;
+}
+.buy_btn:hover .buy_btn_icon{
+  filter: brightness(5) invert(0);
+}
+
+/* -------------------------- Foot bg -------------------------- */
+
+.foot_bg{
+  background: url("../assets/common/insta_bg.png") no-repeat center top / 100% auto #fcedf4;
+}
+
+/* -------------------------- Instagram -------------------------- */
+
+.insta{
+  padding:0 0 100px;
+}
+.insta_stream{
+  display:flex;
+  width:100%;
+  white-space: nowrap;
+  overflow:hidden;
+}
+.insta_stream_item{
+  flex:0 0 694px;
+  width:694px;
+  max-width:none !important;
+  animation: textStreamAnim 30s linear infinite;
+  padding-right:30px;
+}
+.insta_title{
+  text-align:center;
+  color:#FFF;
+  margin:25px 0 28px;
+}
+.insta_title_small{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:15px;
+  line-height:28px;
+  letter-spacing: 0.01em;
+}
+.insta_title_main{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:25px;
+  line-height:1.5;
+  letter-spacing: 0.01em;
+}
+.insta_photo_list{
+  display:flex;
+  justify-content: center;
+  gap:0 15px;
+  margin:0 0 37px;
+}
+.insta_photo_item{
+  width:150px;
+}
+.insta_photo_item_image{
+  width:100%;
+}
+.insta_btn{
+  position:relative;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:264px;
+  height:60px;
+  background-color: #ffe5e7;
+  border-radius:100vh;
+  text-decoration: none;
+  color:#f27597;
+  margin:0 auto;
+  transition: background-color 0.3s, color 0.3s;
+}
+.insta_btn:hover{
+  background-color:#f27597;
+  color:#FFF;
+}
+.insta_btn_text{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:20px;
+  line-height:1;
+  letter-spacing: 0.01em;
+}
+.insta_btn_icon{
+  position:absolute;
+  top:50%;
+  right:42px;
+  transform:translateY(-50%);
+  width:15px;
+  transition: filter 0.3s;
+}
+.insta_btn:hover .insta_btn_icon{
+  filter: brightness(5) invert(0);
+}
+
+/* -------------------------- Company -------------------------- */
+
+.footer{
+  padding:0 0 100px;
+}
+.footer_nicco_icon{
+  width:92px;
+  margin:0 auto 46px;
+}
+.footer_menu{
+  display:flex;
+  flex-flow:row wrap;
+  justify-content: center;
+  gap:0 30px;
+  margin:0 0 55px;
+}
+.footer_menu_item{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:13px;
+  line-height:1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color:var(--key-color-blue);
+  transition:opacity 0.3s;
+}
+.footer_menu_item:hover{
+  opacity:0.7;
+}
+.footer_copyright{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 400;
+  font-size:10px;
+  line-height:1;
+  letter-spacing: 0.02em;
+  text-align:center;
+  color:var(--key-color-blue);
+}
+
+/* -------------------------- Document page -------------------------- */
+
+.doc_wrap{
+  padding:100px 0;
+}
+.doc_wrap.company{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+  height:100svh;
+}
+.doc_in{
+  max-width:960px;
+  margin:0 auto;
+}
+.doc_title{
+  font-family: "futura-pt", sans-serif;
+  font-weight:500;
+  font-size:32px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color:#333333;
+  margin:0 0 20px;
+}
+.doc_desc{
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 400;
+  font-size:14px;
+  line-height:1.5;
+  margin:25px 0;
+}
+.doc_info{}
+.doc_info_item{
+  display:flex;
+  border-bottom:1px solid #999999;
+  padding:25px 0;
+}
+.doc_info_label{
+  width:120px;
+  font-weight:400;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing: 0.1em;
+  padding-right:20px;
+}
+.doc_info_value{
+  flex:1;
+  font-weight:400;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing: 0.1em;
+}
+.doc_info_list{
+  margin:10px 0 0;
+}
+.doc_info_list > li{
+  list-style:disc;
+  margin-left:20px;
+}
+
+@media (max-width : 768px) {
+  .doc_wrap.company{
+    min-height:100svh;
+    height:auto;
+  }
+  .doc_in{
+    padding:0 20px;
+  }
+  .doc_info_item{
+    padding:20px 0;
+  }
+  .doc_info_label{
+    width:120px;
+    font-weight:400;
+    font-size:14px;
+    line-height:1.5;
+    letter-spacing: 0.1em;
+  }
+  .doc_info_value{
+    flex:1;
+    font-weight:400;
+    font-size:14px;
+    line-height:1.5;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* -------------------------- lp001 -------------------------- */
+
+.lp001_fv_image{
+  width:100%;
+}
+.lineup.lp001{
+  padding:0 0 65px;
+  margin:-20% 0 0;
+}
+.lp001_lineup_title{
+  text-align:center;
+  color:var(--key-color-blue);
+  margin:0 0 32px;
+}
+.lp001_lineup_title_main{
+  font-weight:500;
+  font-size:24px;
+  line-height:37px;
+  letter-spacing: 0.05em;
+}
+.lp001_lineup_title_sub{
+  font-weight:500;
+  font-size:16px;
+  line-height:37px;
+  letter-spacing: 0.03em;
+}
+
+.lp001_shop{
+  background-color: #FFF;
+  padding:0 20px 80px;
+}
+.lp001_shop_title{
+  text-align:center;
+  margin:0 0 32px;
+}
+.lp001_shop_title_main{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 500;
+  font-size:60px;
+  letter-spacing: 0;
+  color:rgba(175,194,237,0.4);
+}
+.lp001_shop_title_sub{
+  font-weight:400;
+  font-size:15px;
+  letter-spacing: 0.05em;
+  color:var(--key-color-blue);
+}
+.lp001_shop_box{
+  border:2px solid var(--key-color-blue);
+  border-radius:15px;
+  overflow:hidden;
+  margin:22px 0 0;
+}
+.lp001_shop_box_head{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  height:60px;
+  background-color: var(--key-color-blue);
+  color:#FFF;
+}
+.lp001_shop_box_title{
+  font-weight:500;
+  font-size:16px;
+  letter-spacing: 0.08em;
+}
+.lp001_shop_box_head_in{}
+.lp001_shop_box_title_big{
+  font-family: "futura-pt", sans-serif;
+  font-weight: 500;
+  font-size:32px;
+  letter-spacing: 0;
+}
+.lp001_shop_box_title_small{
+  font-weight:500;
+  font-size:14px;
+}
+.lp001_shop_box_head_title_at_cosme{
+  width:224px;
+}
+.lp001_shop_box_body{
+  padding:20px 0;
+}
+.lp001_shop_box_btn{
+  display:block;
+  width:265px;
+  margin:0 auto;
+}
+.lp001_shop_box_btn:hover{
+  opacity:0.75;
+}
+
+.lp001_shop_box_links{
+  display:flex;
+  flex-flow:row wrap;
+  justify-content: space-between;
+  gap:24px 0;
+  width:80%;
+  margin:0 auto;
+}
+.lp001_shop_box_link_item{
+  background: url("https://nicco-hbw.com/img/buy_link_icon.png") no-repeat center right / 12px auto;
+  font-weight:400;
+  font-size:13px;
+  color:var(--key-color-blue);
+  padding:0 16px 0 0;
+}
+.lp001_shop_box_link_item:hover{
+  text-decoration: none;
+}
+
+.lp001_shop_box_btn_wrap{
+  width:265px;
+  margin:0 auto;
+}
+.lp001_shop_box_btn_list{
+  display:flex;
+  flex-flow:column nowrap;
+  gap:10px 0;
+  width:100%;
+}
+.lp001_shop_box_btn_item{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width:100%;
+  height:55px;
+  background: url("https://nicco-hbw.com/img/buy_link_icon.png") no-repeat center right 20px / 12px auto;
+  border:1px solid var(--key-color-blue);
+  border-radius:100vh;
+  font-family: "futura-pt", "Noto Sans JP", sans-serif;
+  font-weight:500;
+  font-size:15px;
+  text-decoration: none;
+  color:var(--key-color-blue);
+}
+.lp001_shop_box_btn_item_name_en{
+  font-size:18px;
+}
+.lp001_shop_box_btn_note{
+  font-weight:300;
+  font-size:9px;
+  text-align:right;
+  margin:5px 0 0;
+}
+
+.lp001_pack_reserch_spacer{
+  background-color: #FFF;
+  height:120px;
+}
