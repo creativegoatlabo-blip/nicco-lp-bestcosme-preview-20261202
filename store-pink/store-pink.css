@@ -1,0 +1,111 @@
+/* 販売店画像 on_sale_main.png の店名は #f08ca7、花びらは #fdeff0。 */
+.retail-results {
+  isolation: isolate;
+  overflow: clip;
+  background: #fff;
+}
+
+#bestcosme {
+  --shop-pink: #f08ca7;
+  --rose-heading: #b74367;
+  --ink: #963d5c;
+  --muted: #835161;
+  --hairline: #ecd2da;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+#bestcosme .bc-award {
+  isolation: isolate;
+  background: none;
+}
+
+#bestcosme .bc-award::before {
+  content: none;
+}
+
+#bestcosme .bc-title {
+  color: #dc6488;
+}
+
+#bestcosme .bc-kicker,
+#bestcosme .bc-product-name,
+#bestcosme .bc-voices-heading,
+#bestcosme .bc-ring-control::after {
+  color: var(--rose-heading);
+}
+
+#bestcosme .bc-ring-control:focus-visible {
+  outline-color: var(--rose-heading);
+}
+
+#bestcosme .bc-kicker::before,
+#bestcosme .bc-kicker::after {
+  background-color: var(--shop-pink);
+}
+
+#bestcosme .bc-voices {
+  position: relative;
+  isolation: isolate;
+}
+
+#bestcosme .bc-voice {
+  --bubble-fill: #fff7f8;
+  --bubble-edge: #efd5dd;
+  --portrait-fill: #faeaee;
+}
+
+#bestcosme .bc-voice + .bc-voice {
+  --bubble-fill: #fdf1f4;
+  --bubble-edge: #e9c9d5;
+  --portrait-fill: #f5e3e9;
+}
+
+#bestcosme .bc-voice .bc-portrait,
+#bestcosme .bc-voice + .bc-voice .bc-portrait {
+  background-color: var(--portrait-fill);
+  border-color: var(--bubble-edge);
+  color: var(--muted);
+}
+
+/* 店名「全国の」の上にある花を切り出し、境目と余白の4か所だけに配置。 */
+#bestcosme::before,
+#bestcosme .bc-award::after,
+#bestcosme .bc-product-art::after,
+#bestcosme .bc-voices::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 59 / 54;
+  background: url("assets/retail-flower.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+#bestcosme::before {
+  top: 0;
+  left: 4%;
+  width: clamp(41px, 13%, 62px);
+  transform: translateY(-42%) rotate(-12deg);
+}
+
+#bestcosme .bc-award::after {
+  top: clamp(47px, 13vw, 65px);
+  right: -7%;
+  width: clamp(47px, 16%, 70px);
+  transform: rotate(18deg);
+}
+
+#bestcosme .bc-product-art::after {
+  top: 65%;
+  left: -6%;
+  width: clamp(29px, 10%, 41px);
+  transform: rotate(-22deg);
+}
+
+#bestcosme .bc-voices::after {
+  top: 66px;
+  right: -11px;
+  width: clamp(33px, 9.5%, 47px);
+  transform: rotate(24deg);
+}
