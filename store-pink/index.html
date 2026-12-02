@@ -20,9 +20,8 @@
   <link rel="stylesheet" href="../styles/official-base.css">
   <link rel="stylesheet" href="../styles/official-lp.css">
   <link rel="stylesheet" href="../styles/bestcosme.css?v=3">
-  <link rel="stylesheet" href="store-pink.css?v=2">
+  <link rel="stylesheet" href="store-pink.css?v=3">
   <script src="../scripts/bestcosme.js" defer></script>
-  <script src="award-marker.js" defer></script>
 </head>
 
 <body>
@@ -52,15 +51,6 @@
           </div>
           <p class="bc-kicker">さっそく</p>
           <h2 class="bc-title" id="bestcosme-title">ベストコスメ受賞！</h2>
-
-          <aside class="bc-record" aria-label="個数の実績">
-            <p class="bc-record-line">
-              <span>はやくも</span>
-              <span class="bc-record-mark"><span class="bc-record-words"><strong>10,000</strong><span>個突破！</span></span></span>
-            </p>
-            <!-- 対象商品、集計期間、販売・出荷の区分は支給元の確定後に反映。 -->
-            <p class="bc-note" data-field="count-note">※対象商品・集計期間などの注記は確認中です。</p>
-          </aside>
         </div>
 
         <figure class="bc-product">
@@ -86,25 +76,36 @@
 
         <section class="bc-voices" aria-labelledby="bestcosme-voices">
           <h3 class="bc-voices-heading" id="bestcosme-voices">美容賢者の推薦コメント</h3>
-          <article class="bc-voice" aria-label="推薦者1">
+          <article class="bc-voice" aria-labelledby="voice-hiromi-yamamoto">
             <div class="bc-byline">
-              <div class="bc-portrait" data-field="photo-1" role="img" aria-label="推薦者1の顔写真（仮）">顔写真</div>
+              <div class="bc-portrait" data-field="photo-1">
+                <img src="assets/hiromi-yamamoto.webp" width="288" height="288" alt="">
+              </div>
               <div>
-                <h4 class="bc-name" data-field="name-1">お名前</h4>
-                <p class="bc-role" data-field="role-1">（肩書）</p>
+                <h4 class="bc-name" id="voice-hiromi-yamamoto" data-field="name-1">山本浩未さん</h4>
+                <p class="bc-role" data-field="role-1">ヘアメイクアップアーティスト</p>
               </div>
             </div>
-            <p class="bc-comment" data-field="comment-1"><span class="bc-phrase">推薦コメントの原稿を</span><span class="bc-phrase">こちらに掲載します。</span></p>
+            <blockquote class="bc-comment" data-field="comment-1">
+              <p>「NICOO」はシートがいい！ほどよい厚みで取り出しやすく、広げやすい。フィットしにくい鼻まわりも、絶妙なカッティングでいい感じに収まる。美容液はたっぷりなのに液ダレしない。</p>
+              <p>使い心地までこだわって開発された、納得のシート。さすがです！そして、ケース内に「ありがとう」の周波数が印字されているという、ちょっとした遊び心のあるこだわりも好き。</p>
+            </blockquote>
           </article>
-          <article class="bc-voice" aria-label="推薦者2">
+          <article class="bc-voice" aria-labelledby="voice-aya-nakajima">
             <div class="bc-byline">
-              <div class="bc-portrait" data-field="photo-2" role="img" aria-label="推薦者2の顔写真（仮）">顔写真</div>
+              <div class="bc-portrait" data-field="photo-2">
+                <img src="assets/aya-nakajima.webp" width="288" height="288" alt="">
+              </div>
               <div>
-                <h4 class="bc-name" data-field="name-2">お名前</h4>
-                <p class="bc-role" data-field="role-2">（肩書）</p>
+                <h4 class="bc-name" id="voice-aya-nakajima" data-field="name-2">中島彩さん</h4>
+                <p class="bc-role" data-field="role-2">美容ライター</p>
               </div>
             </div>
-            <p class="bc-comment" data-field="comment-2"><span class="bc-phrase">推薦コメントの原稿を</span><span class="bc-phrase">こちらに掲載します。</span></p>
+            <blockquote class="bc-comment" data-field="comment-2">
+              <p>こんなに可愛い見た目なのに、その中身はまるで“美容界の武士道”。手に取る人を笑顔にする愛らしさの裏には、妥協を許さない情熱と職人技が惜しみなく注ぎ込まれています。</p>
+              <p>かつてない取り出しやすさ、ながらケアにも最適な抜群の密着感、毎日使っても刺激を感じさせないやさしさと、使うたびに満たされる充実の手応え。そして使い続けやすい価格。</p>
+              <p>そのひとつひとつから、「これで本当にいいのか」を問い続け、磨き上げてきた作り手たちの信念がひしひしと。だからこそ一度使えば虜になり、気づけば毎日手が伸びてしまう。まさに“ただものじゃない”マスクです。</p>
+            </blockquote>
           </article>
         </section>
       </section>

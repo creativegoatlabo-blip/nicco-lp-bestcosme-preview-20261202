@@ -53,67 +53,6 @@
   background-color: var(--shop-pink);
 }
 
-#bestcosme .bc-record-mark {
-  display: inline-grid;
-  white-space: nowrap;
-}
-
-#bestcosme .bc-record-words {
-  position: relative;
-  isolation: isolate;
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: baseline;
-  gap: .2em;
-  padding: .04em .48em .09em;
-  color: #fff;
-}
-
-#bestcosme .bc-record-words::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-color: var(--ink);
-  clip-path: polygon(1.8% 7%, 99.5% 1%, 100% 9%, 98.6% 94%, 0 99%, .5% 72%);
-}
-
-#bestcosme .bc-record-sweep {
-  display: none;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  #bestcosme .bc-record-mark.can-draw > :first-child {
-    color: var(--ink);
-  }
-
-  #bestcosme .bc-record-mark.can-draw > :first-child::before {
-    background: none;
-  }
-
-  #bestcosme .can-draw .bc-record-sweep {
-    display: inline-flex;
-    clip-path: inset(0 100% 0 0);
-    -webkit-user-select: none;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  #bestcosme .is-drawn .bc-record-sweep {
-    animation: bc-marker-sweep 820ms cubic-bezier(.4, .02, .25, 1) 300ms both;
-  }
-}
-
-@keyframes bc-marker-sweep {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-@media (forced-colors: active) {
-  #bestcosme .bc-record-words { color: CanvasText; }
-  #bestcosme .bc-record-words::before { background: none; }
-}
-
 #bestcosme .bc-product-art {
   margin-inline: var(--award-gutter);
 }
@@ -169,6 +108,7 @@
 }
 
 #bestcosme .bc-voices {
+  --portrait-size: clamp(68px, 18vw, 76px);
   position: relative;
   isolation: isolate;
 }
@@ -187,9 +127,27 @@
 
 #bestcosme .bc-voice .bc-portrait,
 #bestcosme .bc-voice + .bc-voice .bc-portrait {
+  width: var(--portrait-size);
+  padding: 2px;
   background-color: var(--portrait-fill);
   border-color: var(--bubble-edge);
-  color: var(--muted);
+}
+
+#bestcosme .bc-portrait img {
+  border-radius: 50%;
+}
+
+#bestcosme .bc-comment p + p {
+  margin-top: .65em;
+}
+
+#bestcosme .bc-comment::before {
+  left: calc(var(--portrait-size) / 2 - 7px);
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-comment::before {
+  right: calc(var(--portrait-size) / 2 - 7px);
+  left: auto;
 }
 
 /* 店名「全国の」の上にある花を切り出し、境目と余白の4か所だけに配置。 */
