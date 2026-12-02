@@ -108,9 +108,13 @@
 }
 
 #bestcosme .bc-voices {
-  --portrait-size: clamp(68px, 18vw, 76px);
+  --portrait-size: clamp(84px, 23vw, 96px);
   position: relative;
   isolation: isolate;
+}
+
+#bestcosme .bc-byline {
+  gap: clamp(10px, 3.4vw, 15px);
 }
 
 #bestcosme .bc-voice {
