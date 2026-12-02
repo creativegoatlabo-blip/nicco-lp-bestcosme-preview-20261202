@@ -178,14 +178,19 @@
 #bestcosme .bc-product-art {
   position: relative;
   isolation: isolate;
+  padding-block: 10px 12px;
 }
 
 #bestcosme .bc-product-art::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: url("../assets/bestcosme/engraving.svg") center / min(100%, 362px) auto no-repeat;
+  inset-block: 0;
+  left: 50%;
+  width: min(78%, 288px);
+  border-radius: 50%;
+  background-color: #e5f2f4;
+  transform: translateX(-50%);
 }
 
 #bestcosme .bc-package {
@@ -249,47 +254,43 @@
 }
 
 #bestcosme .bc-voices-heading {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
   align-items: center;
-  column-gap: 17px;
+  gap: 15px;
   color: var(--blue);
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-#bestcosme .bc-voices-heading span {
-  display: block;
-}
-
-#bestcosme .bc-voices-kicker {
-  grid-column: 1 / -1;
-  margin-bottom: 2px;
   font-size: .9375rem;
   font-weight: 500;
   letter-spacing: .085em;
 }
 
-#bestcosme .bc-voices-title {
-  font-size: clamp(1.7rem, 7vw, 2.1rem);
-  line-height: 1.48;
-}
-
 #bestcosme .bc-voices-heading::after {
   content: "";
-  height: 4px;
-  border-block: 1px solid var(--hairline);
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
 }
 
 #bestcosme .bc-voice {
-  padding: 23px 0;
-  border-bottom: 1px solid var(--hairline);
+  --bubble-fill: #f1f6fa;
+  --bubble-edge: #cddce6;
+  margin-top: 21px;
+}
+
+#bestcosme .bc-voice + .bc-voice {
+  --bubble-fill: #fbf3f4;
+  --bubble-edge: #e5d3d8;
+  margin-top: 27px;
 }
 
 #bestcosme .bc-byline {
   display: flex;
   align-items: center;
   gap: 15px;
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-byline {
+  flex-direction: row-reverse;
+  text-align: right;
 }
 
 #bestcosme .bc-portrait {
@@ -333,10 +334,43 @@
 }
 
 #bestcosme .bc-comment {
-  margin: 13px 0 0;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 15px 0 0;
+  padding: 13px 17px;
+  border: 1px solid var(--bubble-edge);
+  border-radius: 17px;
+  background: var(--bubble-fill);
   font-size: 1rem;
   line-height: 1.9;
   letter-spacing: .025em;
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-comment {
+  margin-inline-start: auto;
+}
+
+#bestcosme .bc-comment::before {
+  content: "";
+  position: absolute;
+  top: -7.5px;
+  left: 24px;
+  width: 13px;
+  height: 13px;
+  border: solid var(--bubble-edge);
+  border-width: 1px 0 0 1px;
+  background: var(--bubble-fill);
+  transform: rotate(45deg);
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-comment::before {
+  right: 24px;
+  left: auto;
+}
+
+#bestcosme .bc-phrase {
+  display: block;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
