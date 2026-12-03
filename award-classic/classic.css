@@ -1,0 +1,184 @@
+#bestcosme {
+  --blue: var(--key-color-blue, #4067bf);
+  --ink: #263d58;
+  --muted: #52657b;
+  --hairline: #c9d7e7;
+  --paper: #f1f5fa;
+  --award-blue: #304f87;
+  --award-gutter: clamp(25px, 8.45%, 42px);
+  padding-top: clamp(24px, 6%, 30px);
+  background-color: var(--paper);
+}
+
+#bestcosme .bc-award {
+  margin-inline: 0;
+  padding: clamp(10px, 3vw, 16px) var(--award-gutter) 0;
+  background: none;
+}
+
+#bestcosme .bc-award::before {
+  content: none;
+}
+
+#bestcosme .bc-crest {
+  width: clamp(156px, 45.5vw, 186px);
+}
+
+#bestcosme .bc-product-art {
+  margin-inline: var(--award-gutter);
+}
+
+#bestcosme .bc-product-art::before {
+  background-color: #fff;
+}
+
+/* 後半のSTEP欄に合わせた左寄せの受賞情報。 */
+#bestcosme .bc-product figcaption {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  margin-top: clamp(18px, 4.8vw, 24px);
+  padding: clamp(8px, 2.4vw, 12px) 0;
+  border: 0;
+}
+
+#bestcosme .bc-award-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px clamp(10px, 3vw, 15px);
+  padding: clamp(16px, 4.6vw, 23px) clamp(14px, 4.5vw, 22px);
+  border-radius: 0 clamp(14px, 4vw, 20px) clamp(14px, 4vw, 20px) 0;
+  background-color: var(--award-blue);
+  color: #fff;
+}
+
+#bestcosme .bc-award-logo {
+  --size: clamp(60px, 18.5vw, 84px);
+  width: var(--size);
+  height: var(--size);
+}
+
+#bestcosme .bc-award-details {
+  min-width: 0;
+}
+
+#bestcosme .bc-award-name {
+  font-size: clamp(1.1rem, 5.35vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+#bestcosme .bc-award-name > span {
+  display: block;
+}
+
+#bestcosme .bc-award-name [data-field="award-period"] {
+  margin-top: 2px;
+  font-size: .83em;
+}
+
+#bestcosme .bc-award-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .45em;
+  margin-top: .4rem;
+  color: #e7effb;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+#bestcosme .bc-product-label {
+  margin-top: .65rem;
+  line-height: 1.5;
+}
+
+#bestcosme .bc-brand {
+  color: #dce7f7;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+#bestcosme .bc-product-name {
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+#bestcosme .bc-award-panel > .bc-note {
+  grid-column: 1 / -1;
+  color: #e7effb;
+}
+
+#bestcosme .bc-award-tab {
+  grid-area: 1 / 2;
+  justify-self: center;
+  margin-top: 4px;
+  color: var(--blue);
+  font-size: .75rem;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: .16em;
+  writing-mode: vertical-rl;
+}
+
+#bestcosme .bc-voices {
+  --portrait-size: clamp(84px, 23vw, 96px);
+}
+
+#bestcosme .bc-byline {
+  gap: clamp(10px, 3.4vw, 15px);
+}
+
+#bestcosme .bc-voice {
+  --bubble-fill: #fff;
+  --bubble-edge: #cbd8e8;
+}
+
+#bestcosme .bc-voice + .bc-voice {
+  --bubble-fill: #f8fbff;
+  --bubble-edge: #c3d4e6;
+}
+
+#bestcosme .bc-voice .bc-portrait,
+#bestcosme .bc-voice + .bc-voice .bc-portrait {
+  width: var(--portrait-size);
+  padding: 2px;
+  background-color: #fff;
+  border-color: var(--bubble-edge);
+}
+
+#bestcosme .bc-portrait img {
+  border-radius: 50%;
+}
+
+#bestcosme .bc-comment p + p {
+  margin-top: .65em;
+}
+
+#bestcosme .bc-comment mark {
+  padding: 0 .02em;
+  background: linear-gradient(transparent 57%, #bfe6e8 57%, #bfe6e8 94%, transparent 94%);
+  color: inherit;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  #bestcosme .bc-comment mark {
+    color: MarkText;
+    background: Mark;
+  }
+}
+
+#bestcosme .bc-comment::before {
+  left: calc(var(--portrait-size) / 2 - 7px);
+}
+
+#bestcosme .bc-voice + .bc-voice .bc-comment::before {
+  right: calc(var(--portrait-size) / 2 - 7px);
+  left: auto;
+}
