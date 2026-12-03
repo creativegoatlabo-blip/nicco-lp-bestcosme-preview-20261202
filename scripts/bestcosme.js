@@ -16,17 +16,27 @@
 
   const title = section.querySelector('.bc-title');
   const text = title.textContent;
-  const letters = document.createElement('span');
-  letters.setAttribute('aria-hidden', 'true');
-  Array.from(text).forEach((character, index) => {
-    const letter = document.createElement('span');
-    letter.className = 'bc-letter';
-    letter.textContent = character;
-    letter.style.setProperty('--order', index);
-    letters.append(letter);
-  });
+  const groups = Array.from(title.querySelectorAll('.bc-title-word'));
+  if (!groups.length) {
+    const group = document.createElement('span');
+    group.textContent = text;
+    title.replaceChildren(group);
+    groups.push(group);
+  }
   title.setAttribute('aria-label', text);
-  title.replaceChildren(letters);
+  let order = 0;
+  for (const group of groups) {
+    const letters = document.createDocumentFragment();
+    for (const character of group.textContent) {
+      const letter = document.createElement('span');
+      letter.className = 'bc-letter';
+      letter.textContent = character;
+      letter.style.setProperty('--order', order++);
+      letters.append(letter);
+    }
+    group.setAttribute('aria-hidden', 'true');
+    group.replaceChildren(letters);
+  }
 
   const onEntry = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
