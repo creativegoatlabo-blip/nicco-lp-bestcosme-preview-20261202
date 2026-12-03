@@ -1,0 +1,44 @@
+/* The classic layout starts with the award instead of a separate hero wrapper. */
+#results + #bestcosme {
+  background-image: url("../retail-rose/assets/retail-petals.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+#bestcosme .bc-crest,
+#bestcosme .bc-product-art {
+  background-color: transparent;
+}
+
+#bestcosme .bc-kicker::after {
+  background-color: #c56c88;
+}
+
+#bestcosme .bc-product-art::before {
+  background-color: #f9dce6;
+}
+
+#bestcosme .bc-product-art::after {
+  content: "";
+  position: absolute;
+  top: 60%;
+  right: -3%;
+  width: clamp(22px, 9%, 34px);
+  aspect-ratio: 59 / 54;
+  background-color: var(--retail-petal);
+  -webkit-mask: url("../store-pink/assets/retail-flower.png") center / contain no-repeat;
+  mask: url("../store-pink/assets/retail-flower.png") center / contain no-repeat;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+#bestcosme .bc-award-panel {
+  background-color: #943b5b;
+}
+
+#bestcosme .bc-award-credit,
+#bestcosme .bc-brand,
+#bestcosme .bc-award-panel > .bc-note {
+  color: #fff0f4;
+}

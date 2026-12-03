@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="116" viewBox="0 0 200 116" fill="none">
+  <defs>
+    <g id="laurel">
+      <path d="M48 94C31 87 17.5 71 13 48" stroke="#b98295" stroke-width="1.1" stroke-linecap="round"/>
+      <g fill="#f8e9ed" stroke="#c395a5" stroke-width=".86" stroke-linejoin="round">
+        <path d="M13.3 49.5C9 46 8.4 40.9 9.6 35.8c4.4 3.8 6.1 8.3 3.7 13.7Z"/>
+        <path d="M16.2 60.2c-6-1.7-10.2-5.7-12-10.8 5.8.9 10.5 4.5 12 10.8Z"/>
+        <path d="M17 61c-.9-5.7.4-10.7 4.4-15.1 2 5.4.8 11.1-4.4 15.1Z"/>
+        <path d="M22.8 72.5C15.9 72.1 10.9 69 8 63.9c6.4-.1 11.3 2.8 14.8 8.6Z"/>
+        <path d="M23.6 73.1c-1.7-5.9-.8-11.5 2.9-16.2 2.8 5.5 2 11.1-2.9 16.2Z"/>
+        <path d="M33 83.2c-7.4 1.1-13.4-1-17.4-5.3 6.4-1.7 12.7.1 17.4 5.3Z"/>
+        <path d="M33.4 83.9c-2.8-5.7-2.9-11.5-.1-16.6 3.8 4.9 4.1 10.6.1 16.6Z"/>
+        <path d="M44.9 91.8c-7.5 2.1-13.4 1-17.7-2.4 6.2-2.6 12.2-2.1 17.7 2.4Z"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#laurel"/>
+  <use href="#laurel" transform="translate(200 0) scale(-1 1)"/>
+  <circle cx="100" cy="58" r="54.5" stroke="#e6ccd5" stroke-width=".85"/>
+  <circle cx="100" cy="58" r="36.4" fill="#fff" stroke="#e6ccd5" stroke-width=".85"/>
+  <path id="crown" fill="#b49a63" d="m73 45 15.5 10.5L100 33l11.5 22.5L127 45l-6.5 29.5h-41Z"/>
+</svg>
