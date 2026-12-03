@@ -26,10 +26,11 @@
     feedback.hidden = false;
   }
 
-  if (params.get('at') === 'bestcosme') {
+  const target = params.get('at');
+  if (target === 'bestcosme' || target === 'results') {
     if (document.readyState !== 'complete') {
       await new Promise(resolve => window.addEventListener('load', resolve, {once: true}));
     }
-    requestAnimationFrame(() => document.getElementById('bestcosme').scrollIntoView());
+    requestAnimationFrame(() => document.getElementById(target).scrollIntoView());
   }
 })();

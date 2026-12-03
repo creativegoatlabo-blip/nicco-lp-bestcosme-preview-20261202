@@ -1,0 +1,107 @@
+/* The store artwork is 750px wide. Keep its background and petal registration at every width. */
+#results,
+#bestcosme {
+  --retail-ground: #fdecf2;
+  --retail-petal: #fbdbe0;
+  background-color: var(--retail-ground);
+}
+
+#bestcosme {
+  --rose: #aa355c;
+  --blue: var(--rose);
+  --ink: #5a3042;
+  --muted: #775164;
+  --hairline: #e7ccd5;
+  --paper: var(--retail-ground);
+}
+
+#bestcosme .bc-hero {
+  background: var(--paper);
+}
+
+#results + #bestcosme .bc-hero {
+  background-image: url("assets/retail-petals.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+#bestcosme .bc-kicker::before,
+#bestcosme .bc-voices-heading::before {
+  background-color: #c56c88;
+}
+
+#bestcosme .bc-product-art {
+  background-color: #f7e3eb;
+}
+
+#bestcosme .bc-crest {
+  background-color: #fff9f9;
+}
+
+#bestcosme .bc-ring-control::after {
+  color: var(--rose);
+}
+
+#bestcosme .bc-citation {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#bestcosme .bc-citation::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -4%;
+  bottom: 1%;
+  width: 18%;
+  aspect-ratio: 59 / 54;
+  background-color: var(--retail-petal);
+  -webkit-mask: url("../store-pink/assets/retail-flower.png") center / contain no-repeat;
+  mask: url("../store-pink/assets/retail-flower.png") center / contain no-repeat;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+#bestcosme .bc-award-panel {
+  border-top: 0;
+  background-color: #fffafb;
+}
+
+#bestcosme .bc-award-logo {
+  background-color: #82304e;
+  border-radius: 5.55%;
+}
+
+#bestcosme .bc-product-label {
+  border-color: #e9d2db;
+}
+
+#bestcosme .bc-voices {
+  background: linear-gradient(to bottom, var(--paper), #fff7f9 210px);
+}
+
+#bestcosme .bc-voice {
+  --bubble-fill: #fff;
+  --bubble-edge: #ecd8df;
+}
+
+#bestcosme .bc-voice + .bc-voice {
+  --bubble-fill: #fffafb;
+  --bubble-edge: #e8d2db;
+}
+
+#bestcosme .bc-comment {
+  color: #503540;
+}
+
+#bestcosme .bc-comment mark {
+  background: linear-gradient(transparent 60%, #f5c5d6 60%, #f5c5d6 95%, transparent 95%);
+}
+
+@media (forced-colors: active) {
+  #bestcosme .bc-comment mark {
+    background: Mark;
+  }
+}
