@@ -60,6 +60,18 @@
   height: var(--size);
 }
 
+#bestcosme .bc-sample-mark {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+#bestcosme .bc-sample-caption {
+  font-size: .75rem;
+  line-height: 1.3;
+  color: #e7effb;
+}
+
 #bestcosme .bc-award-details {
   min-width: 0;
 }
